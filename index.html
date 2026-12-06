@@ -924,6 +924,128 @@
         window.onload = function() {
             drawNeuralNodes();
         }
-    </script>
+    </script><!-- Portfolio AI Assistant Widget -->
+<div id="ai-chat-widget" class="fixed bottom-6 right-6 z-50 font-sans">
+  <!-- Toggle Button -->
+  <button id="chat-toggle-btn" onclick="togglePortfolioChat()"
+    class="flex items-center gap-2.5 bg-slate-900/95 hover:bg-slate-800 text-cyan-400 border border-cyan-500/40 shadow-lg shadow-cyan-500/10 px-4 py-3 rounded-full transition-all duration-300 backdrop-blur-md">
+    <i class="fas fa-robot text-lg"></i>
+    <span class="text-sm font-medium text-slate-100">Ask AI Assistant</span>
+  </button>
+
+  <!-- Chat Window -->
+  <div id="chat-window"
+    class="hidden mt-3 w-80 sm:w-96 bg-slate-950/95 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl flex flex-col">
+    
+    <!-- Header -->
+    <div class="bg-slate-900/90 border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+        <div>
+          <h4 class="text-sm font-semibold text-slate-100">Abdur's Portfolio AI</h4>
+          <p class="text-xs text-slate-400">BS AI @ BZU • Systems & AI</p>
+        </div>
+      </div>
+      <button onclick="togglePortfolioChat()" class="text-slate-400 hover:text-white text-sm p-1">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Messages Area -->
+    <div id="chat-messages" class="p-4 h-72 overflow-y-auto space-y-3 text-sm">
+      <div class="bg-slate-900 border border-slate-800 text-slate-200 p-3 rounded-xl rounded-tl-none">
+        Assalam-o-Alaikum! I'm Abdur Rehman's portfolio assistant. Ask me about his <strong>BS AI degree at BZU</strong>, <strong>C++ & tech stack</strong>, <strong>projects</strong>, or <strong>how to connect</strong>.
+      </div>
+    </div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="px-3 py-2 bg-slate-900/50 border-t border-slate-800/80 flex gap-1.5 overflow-x-auto">
+      <button onclick="sendQuickPrompt('Education & BZU')" class="text-xs whitespace-nowrap bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2.5 py-1 rounded-full transition">Education</button>
+      <button onclick="sendQuickPrompt('Skills & Tech Stack')" class="text-xs whitespace-nowrap bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2.5 py-1 rounded-full transition">Skills</button>
+      <button onclick="sendQuickPrompt('Vision & Goals')" class="text-xs whitespace-nowrap bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2.5 py-1 rounded-full transition">Vision</button>
+      <button onclick="sendQuickPrompt('Contact info')" class="text-xs whitespace-nowrap bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2.5 py-1 rounded-full transition">Contact</button>
+    </div>
+
+    <!-- Input Form -->
+    <form onsubmit="handleChatSubmit(event)" class="p-3 bg-slate-900 border-t border-slate-800 flex gap-2">
+      <input id="chat-input" type="text" placeholder="Ask a question..."
+        class="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none" />
+      <button type="submit"
+        class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-3.5 py-2 rounded-lg text-sm transition">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const portfolioKnowledge = [
+    {
+      keywords: ['who', 'about', 'abdur', 'rahman', 'rehman', 'javed', 'intro', 'background'],
+      reply: "Muhammad Abdur Rehman Javed is an Aspiring AI Engineer and Tech Entrepreneur based in Multan, currently studying BS Artificial Intelligence at Bahauddin Zakariya University (BZU)."
+    },
+    {
+      keywords: ['education', 'university', 'bzu', 'degree', 'semester', 'study', 'student', 'multan'],
+      reply: "He is pursuing a Bachelor of Science in Artificial Intelligence (BS AI) at Bahauddin Zakariya University (BZU), Multan, focusing on C++ programming, Discrete Structures, Computational Thinking, and Applied Physics."
+    },
+    {
+      keywords: ['skill', 'tech', 'stack', 'c++', 'cpp', 'code', 'programming', 'html', 'css', 'js', 'language'],
+      reply: "His core technical focus combines low-level algorithmic mastery in C++ and Discrete Mathematics with web fundamentals (HTML5, CSS3, JavaScript, Tailwind CSS) and Git/GitHub workflows."
+    },
+    {
+      keywords: ['project', 'portfolio', 'work', 'build', 'github'],
+      reply: "He builds clean, performance-focused software and web projects—including this responsive portfolio hosted on GitHub Pages—while developing foundational C++ and algorithmic problem-solving systems."
+    },
+    {
+      keywords: ['vision', 'goal', 'future', 'entrepreneur', 'startup', 'ai', 'engineer'],
+      reply: "His goal is to become an AI Engineer and technology entrepreneur who bridges deep systems-level programming with intelligent, real-world software products."
+    },
+    {
+      keywords: ['contact', 'connect', 'email', 'hire', 'reach', 'linkedin', 'social'],
+      reply: "You can connect with Abdur directly through the Connect section at the bottom of this page or via his GitHub profile (@MUHAMMADABDURREHMANJAVED)."
+    }
+  ];
+
+  function togglePortfolioChat() {
+    const win = document.getElementById('chat-window');
+    win.classList.toggle('hidden');
+  }
+
+  function appendMessage(text, isUser) {
+    const container = document.getElementById('chat-messages');
+    const msg = document.createElement('div');
+    msg.className = isUser
+      ? 'bg-cyan-500/20 border border-cyan-500/40 text-cyan-100 p-3 rounded-xl rounded-tr-none ml-6'
+      : 'bg-slate-900 border border-slate-800 text-slate-200 p-3 rounded-xl rounded-tl-none mr-4';
+    msg.innerHTML = text;
+    container.appendChild(msg);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function getBotReply(query) {
+    const q = query.toLowerCase();
+    for (const item of portfolioKnowledge) {
+      if (item.keywords.some(kw => q.includes(kw))) {
+        return item.reply;
+      }
+    }
+    return "Great question! I can share details about Abdur's <strong>BZU BS AI education</strong>, <strong>C++ & web skills</strong>, <strong>projects</strong>, or <strong>contact links</strong>. Try clicking one of the topic buttons below!";
+  }
+
+  function sendQuickPrompt(topic) {
+    appendMessage(topic, true);
+    setTimeout(() => appendMessage(getBotReply(topic), false), 250);
+  }
+
+  function handleChatSubmit(e) {
+    e.preventDefault();
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    appendMessage(text, true);
+    input.value = '';
+    setTimeout(() => appendMessage(getBotReply(text), false), 250);
+  }
+</script>
 </body>
 </html>
